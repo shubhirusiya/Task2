@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 2 - Intermediate Web Development</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* Navigation - Flexbox */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#1e293b;
+    color:white;
+    padding:15px 8%;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* Hero Section */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    color:white;
+}
+
+.hero h1{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+/* Grid Layout */
+.grid-container{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+    padding:40px 8%;
+}
+
+/* Cards */
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#2563eb;
+}
+
+/* Form Styling */
+form{
+    display:flex;
+    flex-direction:column;
+}
+
+input,
+textarea{
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+textarea{
+    resize:none;
+}
+
+button{
+    padding:12px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+/* Todo List */
+.todo-input{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.todo-input input{
+    flex:1;
+    margin-bottom:0;
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    background:#eef2ff;
+    padding:12px;
+    margin-bottom:10px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.delete-btn{
+    background:red;
+    padding:6px 10px;
+}
+
+/* Responsive Layout */
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .grid-container{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .todo-input{
+        flex-direction:column;
+    }
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#1e293b;
+    color:white;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Flexbox Navigation -->
+<nav>
+    <div class="logo">WebDev Project</div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">Contact</a>
+        <a href="#">Tasks</a>
+        <a href="#">About</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Intermediate Web Development Project</h1>
+    <p>HTML, CSS, JavaScript, Form Validation, Grid, Flexbox & DOM Manipulation</p>
+</section>
+
+<!-- CSS Grid Layout -->
+<div class="grid-container">
+
+    <!-- Contact Form -->
+    <div class="card">
+        <h2>Contact Form</h2>
+
+        <form id="contactForm">
+
+            <input type="text" id="name" placeholder="Enter Your Name">
+
+            <input type="email" id="email" placeholder="Enter Your Email">
+
+            <textarea id="message" rows="5" placeholder="Enter Your Message"></textarea>
+
+            <div class="error" id="errorMsg"></div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+    </div>
+
+    <!-- To-Do List -->
+    <div class="card">
+        <h2>To-Do List</h2>
+
+        <div class="todo-input">
+            <input type="text" id="taskInput" placeholder="Enter a task">
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Created for Task 2 - Intermediate HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+
+/* Form Validation */
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name =
+    document.getElementById("name").value.trim();
+
+    let email =
+    document.getElementById("email").value.trim();
+
+    let message =
+    document.getElementById("message").value.trim();
+
+    let error =
+    document.getElementById("errorMsg");
+
+    let emailPattern =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if(name === "" || email === "" || message === ""){
+        error.innerHTML =
+        "All fields are required.";
+        return;
+    }
+
+    if(!emailPattern.test(email)){
+        error.innerHTML =
+        "Please enter a valid email address.";
+        return;
+    }
+
+    error.innerHTML = "";
+
+    alert("Form Submitted Successfully!");
+
+    document.getElementById("contactForm").reset();
+});
+
+
+/* DOM Manipulation To-Do List */
+
+function addTask(){
+
+    let taskInput =
+    document.getElementById("taskInput");
+
+    let task =
+    taskInput.value.trim();
+
+    if(task === ""){
+        alert("Please enter a task.");
+        return;
+    }
+
+    let li =
+    document.createElement("li");
+
+    li.innerHTML =
+    `${task}
+    <button class="delete-btn"
+    onclick="removeTask(this)">
+    Delete
+    </button>`;
+
+    document
+    .getElementById("taskList")
+    .appendChild(li);
+
+    taskInput.value = "";
+}
+
+function removeTask(button){
+    button.parentElement.remove();
+}
+
+</script>
+
+</body>
+</html>
